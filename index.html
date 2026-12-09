@@ -16,6 +16,10 @@
 <meta property="og:description" content="Stream and download free music from Audius, Jamendo and FMA. Playlists, lyrics, sharing. Open source.">
 <meta property="og:image" content="https://b24j.top/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+.dls{display:flex;gap:10px;justify-content:center;align-items:stretch;margin:16px 0}
+.dls .btn{flex:1 1 0;min-width:0;max-width:230px;margin:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 10px;font-size:.95rem;line-height:1.25}
+</style>
 </head>
 <body>
 <header class="band"><div class="wrap hero">
@@ -23,8 +27,8 @@
 <div>
 <h1>Obsidian</h1>
 <p class="lead">Free music for your phone. Stream and download from Audius, Jamendo and Free Music Archive — with playlists, lyrics and sharing.</p>
-<p><a class="btn" href="https://github.com/brightonjosephkbj/Music/releases/latest" id="dl">Download for Android</a></p>
-<p><a class="btn" href="https://github.com/brightonjosephkbj/Obsidian_TV/releases/latest" id="dl-tv">Download for Android TV</a> <small id="tv-note"></small></p>
+<div class="dls"><a class="btn" href="https://github.com/brightonjosephkbj/Music/releases/latest" id="dl">Download for Android</a><a class="btn" href="https://github.com/brightonjosephkbj/Obsidian_TV/releases/latest" id="dl-tv">Download for Android TV</a></div>
+<small id="tv-note" style="display:block;text-align:center"></small>
 <p class="note" id="note">Free &middot; Android only &middot; loading latest version&hellip;</p>
 <div class="trust">
 <a href="https://github.com/brightonjosephkbj/Music" rel="noopener">&#9733; Star on GitHub</a>
@@ -122,7 +126,7 @@ var a=(d.assets||[]).find(function(x){return x.name.endsWith(".apk")});
 if(!a)return;
 document.getElementById("dl-tv").href=a.browser_download_url;
 var mb=Math.round(a.size/1048576);
-document.getElementById("tv-note").innerHTML="<b>"+d.tag_name+"</b> &middot; "+mb+" MB APK";
+document.getElementById("tv-note").innerHTML="TV: <b>"+d.tag_name+"</b> &middot; "+mb+" MB APK";
 }).catch(function(){});
 </script>
 </body>
