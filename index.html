@@ -24,6 +24,7 @@
 <h1>Obsidian</h1>
 <p class="lead">Free music for your phone. Stream and download from Audius, Jamendo and Free Music Archive — with playlists, lyrics and sharing.</p>
 <p><a class="btn" href="https://github.com/brightonjosephkbj/Music/releases/latest" id="dl">Download for Android</a></p>
+<p><a class="btn" href="https://github.com/brightonjosephkbj/Obsidian_TV/releases/latest" id="dl-tv">Download for Android TV</a> <small id="tv-note"></small></p>
 <p class="note" id="note">Free &middot; Android only &middot; loading latest version&hellip;</p>
 <div class="trust">
 <a href="https://github.com/brightonjosephkbj/Music" rel="noopener">&#9733; Star on GitHub</a>
@@ -114,6 +115,15 @@ var mb=(a.size/1048576).toFixed(1);
 n.innerHTML="Free &middot; Android only &middot; <b>"+d.tag_name+"</b> &middot; "+mb+" MB APK";
 }else if(d.tag_name){n.innerHTML="Free &middot; Android only &middot; <b>"+d.tag_name+"</b>";}
 }).catch(function(){document.getElementById("note").textContent="Free · Android only.";});
+</script>
+<script>
+fetch("https://api.github.com/repos/brightonjosephkbj/Obsidian_TV/releases/latest").then(function(r){return r.json()}).then(function(d){
+var a=(d.assets||[]).find(function(x){return x.name.endsWith(".apk")});
+if(!a)return;
+document.getElementById("dl-tv").href=a.browser_download_url;
+var mb=Math.round(a.size/1048576);
+document.getElementById("tv-note").innerHTML="<b>"+d.tag_name+"</b> &middot; "+mb+" MB APK";
+}).catch(function(){});
 </script>
 </body>
 </html>
